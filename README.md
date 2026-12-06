@@ -3,6 +3,9 @@
 **Co-Authors:** Hongyao Yang & Qinghan Yang  
 **Scope:** Joint research benchmark on **Unsupervised Anomaly Detection (UAD) in Brain MRI** (`IXI T2 → BraTS2020 T2`), providing a unified, leakage-free, SHA256-verified 5-fold cross-validation harness, reproducible HPC workflows, and centralized paired evaluation across pixel-space diffusion, latent diffusion, and vision foundation-model paradigms.
 
+> [!IMPORTANT]
+> **Mandatory Rule for All Contributors & AI Agents:** Before uploading files, editing `README.md`, or committing changes to this repository, you **MUST** read and follow [`rules/COLLABORATION_AND_SUBMISSION_RULES.md`](rules/COLLABORATION_AND_SUBMISSION_RULES.md) (and use [`rules/README_UPDATE_TEMPLATE.md`](rules/README_UPDATE_TEMPLATE.md) when adding a new method).
+
 ---
 
 ## 1. Unified 5-Way Benchmark Results (Central Evaluator Job `3299242`)
@@ -30,7 +33,10 @@ Full verified CSV/JSON tables are in [`results_5way/`](results_5way/):
 
 ```text
 .
-├── README.md                                  # This teammate sync & reproduction guide
+├── README.md                                  # Overview, 5-way benchmark table & quickstart
+├── rules/                                     # MANDATORY collaboration, submission & README rules
+│   ├── COLLABORATION_AND_SUBMISSION_RULES.md  # Read before ANY edit or commit (humans & AI agents)
+│   └── README_UPDATE_TEMPLATE.md              # Standard template for adding new methods
 ├── docs/
 │   └── Experiment_Log_and_Protocol.md         # Full Slurm execution ledger & frozen protocol
 ├── results_5way/                              # Verified 5-way central evaluator CSVs & manifest
