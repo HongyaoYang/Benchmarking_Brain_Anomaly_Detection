@@ -23,7 +23,7 @@ Place every new file strictly in its designated folder:
 | `docs/` | Experiment logs (`Experiment_Log_and_Protocol.md`), protocol notes, audit reports | Credentials, private API keys, SSH configs, raw chat dumps |
 | `rules/` | Shared repo governance rules & templates | Anything unrelated to repo standards |
 
-- **Hard File Size Limit**: Never commit any single file larger than **5 MB** to Git. Keep all datasets, checkpoints, and pretrained weights strictly on XJTLU HPC (`/gpfs/work/bio/...`).
+- **Hard File Size Limit**: Never commit any single file larger than **5 MB** to Git. Keep all datasets, checkpoints, and pretrained weights on local/HPC storage outside Git, and adapt data paths, GPU devices, and batch sizes to your own environment.
 
 ---
 
@@ -31,7 +31,7 @@ Place every new file strictly in its designated folder:
 
 1. **Preserve Authorship Header**: Always keep **`Co-Authors: Hongyao Yang & Qinghan Yang`** intact at the top of `README.md`.
 2. **Central-Evaluator-Only Benchmark Table**:
-   - Every metric added to the main Benchmark Table in `README.md` **MUST** come directly from the central SHA256-verified evaluator (`/gpfs/work/bio/hongyaoyang23/SURF/Code/evaluate_benchmark_predictions.py`) using the exact frozen split.
+   - Every metric added to the main Benchmark Table in `README.md` **MUST** come directly from the central SHA256-verified evaluator (`evaluate_benchmark_predictions.py`) using the exact frozen split.
    - Never mix ad-hoc single-fold scores, unverified local numbers, or test-set-tuned Dice scores into the main table.
    - Clearly label **Native Track** (`paper_native`) vs. **Residual Track** (`harmonized_residual`); if a method has no pixel-space MRI decoder (e.g., feature-reconstruction methods like Dinomaly), explicitly mark Residual AUPRC and IXI Healthy MAE as `*N/A*`.
 3. **Update All 3 Places Together When Adding a New Method**:

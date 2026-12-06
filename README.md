@@ -111,8 +111,8 @@ Every method must produce a SHA256-verified handoff folder containing:
 
 Then run the central evaluator (CPU-only, no GPU needed; reference Slurm script in [`methods/dinomaly_cvpr2025/eval_5way_cpu.sbatch`](methods/dinomaly_cvpr2025/eval_5way_cpu.sbatch) — adjust `--cpus-per-task` and partition to your cluster):
 ```bash
-python /gpfs/work/bio/hongyaoyang23/SURF/Code/evaluate_benchmark_predictions.py \
-  --benchmark-root /gpfs/work/bio/hongyaoyang23/SURF/data/benchmark_data \
+python <PATH_TO>/evaluate_benchmark_predictions.py \
+  --benchmark-root <PATH_TO>/benchmark_data \
   --submission-root <HANDOFF_BASELINE_A> \
   --submission-root <HANDOFF_YOUR_NEW_METHOD> \
   --output-dir <EVAL_OUTPUT_DIR> \

@@ -18,10 +18,10 @@ Copy and fill out the snippets below whenever a new 5-fold method completes cent
 
 - **Author / Owner**: <Hongyao Yang / Qinghan Yang>
 - **Pinned Upstream Commit**: `<full-40-char-sha>` ([<org>/<repo>](https://github.com/<org>/<repo>))
-- **HPC Isolated Directory**: `/gpfs/work/bio/...`
-- **Key Adaptation Notes**: <Input size, channels, training steps, batch size, seed, native vs. residual track>
-- **Slurm Execution Ledger**:
-  - `<SmokeJobID>` (`<name>`, `gpudebug`, `COMPLETED 0:0`, `<elapsed>`): schema & determinism verified
-  - `<TrainJobID>` (`<name>`, `<partition>`, `COMPLETED 0:0`, `<elapsed>`): 5-fold training complete
-  - `<EvalJobID>` (`<name>`, `cpudebug`, `COMPLETED 0:0`, `<elapsed>`): central paired evaluation SHA256 PASS
+- **Storage / Run Directory (Local or HPC)**: `<path/to/run_dir>`
+- **Key Adaptation Notes**: <Input size, channels, training steps, batch size, GPU used, seed, native vs. residual track>
+- **Execution Ledger**:
+  - `<SmokeJobID>` (`<name>`, `<gpu_partition>`, `COMPLETED 0:0`, `<elapsed>`): schema & determinism verified
+  - `<TrainJobID>` (`<name>`, `<gpu_partition>`, `COMPLETED 0:0`, `<elapsed>`): 5-fold training complete
+  - `<EvalJobID>` (`<name>`, `<cpu_partition>`, `COMPLETED 0:0`, `<elapsed>`): central paired evaluation SHA256 PASS
 ```
