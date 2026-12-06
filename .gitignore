@@ -1,0 +1,16 @@
+# Large binaries, checkpoints, weights, and raw MRI datasets
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npz
+*.npy
+*.nii
+*.nii.gz
+__pycache__/
+*.pyc
+.DS_Store
+slurm_logs/
+*.out
+*.err
