@@ -1,6 +1,7 @@
-# SURF → Conference Brain MRI UAD Benchmark (5-Way Reproduction & Teammate Sync)
+# Benchmarking Brain Anomaly Detection
 
-Unified, leakage-free, SHA256-verified 5-fold cross-validation benchmark for **Unsupervised Anomaly Detection (UAD) in Brain MRI** (`IXI T2 → BraTS2020 T2`), built for seamless teammate synchronization and reproducible conference paper experiments on XJTLU HPC.
+**Co-Authors:** Hongyao Yang & Qinghan Yang  
+**Scope:** Joint research benchmark on **Unsupervised Anomaly Detection (UAD) in Brain MRI** (`IXI T2 → BraTS2020 T2`), providing a unified, leakage-free, SHA256-verified 5-fold cross-validation harness, reproducible HPC workflows, and centralized paired evaluation across pixel-space diffusion, latent diffusion, and vision foundation-model paradigms.
 
 ---
 
