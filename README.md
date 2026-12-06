@@ -81,20 +81,20 @@ git pull --rebase origin main
 ```
 *(If using an AI coding agent, tell it to read `rules/COLLABORATION_AND_SUBMISSION_RULES.md` first.)*
 
-### Step 2 — Prepare HPC Paths (What Is NOT in Git)
-Large files stay on XJTLU HPC and are excluded by `.gitignore`. Before running any script in `methods/<method>/`, update the top-of-file paths to match your HPC account:
-1. **MRI Data**: `/gpfs/work/bio/.../SURF/data/benchmark_data/{ixi,brats2020}` + fold manifest `ixi-npz-audit-and-folds.json`.
+### Step 2 — Prepare Paths & Compute Environment (What Is NOT in Git)
+Large files stay on your local machine or HPC storage and are excluded by `.gitignore`. Before running any script in `methods/<method>/`, update the top-of-file paths to match your environment:
+1. **MRI Data**: Point to your `benchmark_data/{ixi,brats2020}` directory + fold manifest `ixi-npz-audit-and-folds.json`.
 2. **Upstream Repo**: Clone the method's official repo and checkout the exact pinned commit in Section 5.
-3. **Python Env & Slurm Account**: Point `PY=...` and `#SBATCH --account=...` to your own conda env and Slurm account.
+3. **Python & Compute Settings**: Point `PY=...` to your conda/venv Python. If using Slurm, update `#SBATCH --partition`, `--account`, `--qos`, and `--gres` to match your own cluster (or run the underlying `python` commands directly on any CUDA workstation).
 4. **Pretrained Weights** *(only needed for D & F)*:
    - **DiffusionAD (E)**: None required (trains from scratch).
    - **Dinomaly (F)**: `dinov2_vitb14_reg4_pretrain.pth` (330 MB).
    - **GLAD (D)**: `CompVis/stable-diffusion-v1-4` (`fp16`) + `dino_vitbase8_pretrain.pth`.
 
 ### Step 3 — Run Smoke Test First, Then Formal 5-Fold Training
-Always validate end-to-end on `gpudebug` (10 steps + 4 patients) before launching a full A800 run:
+Always run a quick smoke test (10 steps + 4 patients) before launching a full 5-fold run. **All models are GPU-agnostic** — our reference Slurm scripts were run on 1×A800 (80 GB), but they work on any CUDA GPU (e.g., 24 GB RTX 3090/4090 or 40/80 GB A100/A800) by adjusting `--batch-size` (e.g., `16` for 24 GB VRAM, `32` for 40–80 GB VRAM):
 
-| Method | Quick Smoke Test (`gpudebug`) | Formal 5-Fold Pipeline (`gpua800`) |
+| Method | Quick Smoke Test (Any 1 GPU) | Formal 5-Fold Pipeline (Reference Slurm / CLI) |
 |---|---|---|
 | **B: Contrastive-cDDPM** | `bash methods/contrastive_cddpm/run_stage1_fold.sh` | `run_batch_a_f1s2_f2.sh` → `run_batch_b_f3_f4_f5_eval.sh` |
 | **D: GLAD** | `python methods/glad_eccv2024/glad_mri_runner.py --mode smoke --fold 1 --output-dir ./smoke` | `run_glad_train_5fold.sh` → `run_glad_infer_and_eval3way.sh` |
@@ -109,7 +109,7 @@ Every method must produce a SHA256-verified handoff folder containing:
 - `03_inference_evidence/inference_manifest.json` and `03_inference_evidence/inference_timing.csv` *(exact singular filename)*
 - `integrity/SHA256SUMS`
 
-Then run the central evaluator (template in [`methods/dinomaly_cvpr2025/eval_5way_cpu.sbatch`](methods/dinomaly_cvpr2025/eval_5way_cpu.sbatch); on `cpudebug`, use `--cpus-per-task=4`):
+Then run the central evaluator (CPU-only, no GPU needed; reference Slurm script in [`methods/dinomaly_cvpr2025/eval_5way_cpu.sbatch`](methods/dinomaly_cvpr2025/eval_5way_cpu.sbatch) — adjust `--cpus-per-task` and partition to your cluster):
 ```bash
 python /gpfs/work/bio/hongyaoyang23/SURF/Code/evaluate_benchmark_predictions.py \
   --benchmark-root /gpfs/work/bio/hongyaoyang23/SURF/data/benchmark_data \
