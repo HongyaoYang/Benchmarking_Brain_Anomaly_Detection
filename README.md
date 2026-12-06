@@ -13,13 +13,7 @@
 
 Every model in this benchmark follows the exact same **5-stage, leakage-free pipeline**:
 
-```mermaid
-flowchart LR
-    A["1. Frozen Data Split<br/>IXI T2 (420 patients)<br/>5 patient-level folds (336/84)"] --> B["2. 5-Fold Training<br/>Healthy IXI slices ONLY<br/>(zero test leakage)"]
-    B --> C["3. 5-Fold Ensemble Inference<br/>158 IXI Holdout + 369 BraTS2020<br/>527 volumes (50×96×96)"]
-    C --> D["4. SHA256 Handoff Package<br/>Predictions + Evidence CSV/JSON<br/>+ integrity/SHA256SUMS"]
-    D --> E["5. Central Paired Evaluator<br/>evaluate_benchmark_predictions.py<br/>1000-repeat Bootstrap 95% CI"]
-```
+![End-to-End Leakage-Free Benchmark Pipeline](assets/workflow_pipeline.svg)
 
 **Core Protocol Rules (Frozen):**
 - **Training Data**: IXI T2 training pool (`420` healthy subjects, 5 patient-level folds, manifest SHA256 `3017f5b1...`).
@@ -56,6 +50,9 @@ All results below were generated centrally by `evaluate_benchmark_predictions.py
 ```text
 Benchmarking_Brain_Anomaly_Detection/
 ├── README.md                                  # Project overview, leaderboard & step-by-step workflow
+├── AGENTS.md                                  # Auto-loaded rules pointer for AI coding agents
+├── assets/
+│   └── workflow_pipeline.svg                  # Visual overview of the 5-stage benchmark pipeline
 ├── rules/                                     # MANDATORY collaboration & submission rules
 │   ├── COLLABORATION_AND_SUBMISSION_RULES.md  # Read before any edit, upload, or commit
 │   └── README_UPDATE_TEMPLATE.md              # Standard template for adding a new method
