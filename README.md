@@ -40,6 +40,8 @@ All results below were generated centrally by `evaluate_benchmark_predictions.py
 | **7** | **D: GLAD** (ECCV 2024, seed 3141) | Frozen SD-1.4 latent diffusion + DINO SFF | 0.3252 | 0.3199 | 0.8184 | 0.8291 | 0.0867 | 0.07093 | 71.65 |
 | *Ref* | *MAEDiff-FP32Context* (seed 2027) | Domain-native MAE-cDDPM | 0.5530 | 0.4879 | 0.8487 | 0.8415 | 0.5530 | 0.02075 | 108.68 |
 
+![7-Way Brain MRI UAD Benchmark Performance](assets/leaderboard_dumbbell_7way.svg)
+
 **Key Takeaways:**
 - **Overall Champion (Anti-Domain-Shift)**: **INP-Former** (`0.6954` Macro AUPRC, `0.7049` Pooled AUPRC, `0.9483` Macro AUROC, `0.9526` Pooled AUROC) outperforms Dinomaly by `+0.0745` Macro / `+0.1318` Pooled AUPRC under the exact same DINOv2 backbone and zero synthetic anomalies, proving single-image normal prototypes mitigate cross-center IXI→BraTS2020 domain shift.
 - **Fastest High-Accuracy Diffusion**: **DiffusionAD** (`0.6823` Macro AUPRC, `2.09 s/pat`) dominates the speed–accuracy Pareto frontier by operating natively in `96×96` pixel space without frozen VAE distortion.
@@ -55,7 +57,8 @@ Benchmarking_Brain_Anomaly_Detection/
 ├── README.md                                  # Project overview, leaderboard & step-by-step workflow
 ├── AGENTS.md                                  # Auto-loaded rules pointer for AI coding agents
 ├── assets/
-│   └── workflow_pipeline.svg                  # Visual overview of the 5-stage benchmark pipeline
+│   ├── workflow_pipeline.svg                  # Visual overview of the 5-stage benchmark pipeline
+│   └── leaderboard_dumbbell_7way.svg          # 7-way Macro/Pooled AUPRC & AUROC dumbbell chart
 ├── rules/                                     # MANDATORY collaboration & submission rules
 │   ├── COLLABORATION_AND_SUBMISSION_RULES.md  # Read before any edit, upload, or commit
 │   └── README_UPDATE_TEMPLATE.md              # Standard template for adding a new method
