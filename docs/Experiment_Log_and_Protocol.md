@@ -1,6 +1,6 @@
-# Experiment Log & Frozen Protocol: 5-Way Brain MRI UAD Benchmark (SparK-cDDPM vs. Contrastive-cDDPM vs. GLAD vs. DiffusionAD vs. Dinomaly)
+# Experiment Log & Frozen Protocol: 7-Way Brain MRI UAD Benchmark
 
-- **Last Updated**: 2026-12-06
+- **Last Updated**: 2026-12-07
 - **HPC Boundary**: `/gpfs/work/bio/hongyaoyang23/SURF` (`xpszlogin1`, user `hongyaoyang23`)
 - **Isolated Code Copy**: `/gpfs/work/bio/hongyaoyang23/SURF/cddpm-repro/contrastive-cond-diff-isolated` (original `Models/contrastive-cDDPM` preserved untouched)
 - **Pinned Upstream Commit**: `a14f764c7d63698ff3f1d0785f09ee1921ea366d` ([CristianoPatricio/unsupervised-contrastive-cond-diff](https://github.com/CristianoPatricio/unsupervised-contrastive-cond-diff/tree/a14f764c7d63698ff3f1d0785f09ee1921ea366d))
@@ -137,3 +137,37 @@
 | **4** | **B: Contrastive-cDDPM** (seed 3141) | 0.5681 | 0.4821 | 0.8589 | 0.5681 | 0.02080 | 2.17 |
 | **5** | **D: GLAD** (ECCV 2024, seed 3141) | 0.3252 | 0.3199 | 0.8184 | 0.0867 | 0.07093 | 71.65 |
 | *Ref* | *MAEDiff-FP32Context* (teammate, seed 2027) | 0.5530 | 0.4879 | 0.8487 | 0.5530 | 0.02075 | 108.68 |
+
+---
+
+## 8. Method G: INP-Former (CVPR 2025) & Method H: GLASS (ECCV 2024) — 7-Way Benchmark
+
+### 8.1 Method G: INP-Former (CVPR 2025)
+- **Author / Owner**: Hongyao Yang
+- **Pinned Upstream Commit**: `650eb5125edab87a692067585836794aebbefb83` ([luow23/INP-Former](https://github.com/luow23/INP-Former))
+- **Key Adaptation Notes**: Frozen DINOv2 ViT-B/14-reg (`392×392`), `INP_num=6` single-image Intrinsic Normal Prototypes (`Aggregation_Block` + 8× `Prototype_Block`), `global_cosine_hm_adaptive(y=3) + 0.2 * g_loss`, `5,000 steps/fold × bs=16`, `StableAdamW (lr=1e-3)`, pure healthy IXI slices (zero synthetic anomalies), `paper_native` track.
+- **Execution Ledger**:
+  - `3299853` (`inp_smoke`, `gpudebug`, `COMPLETED 0:0`, `00:00:22`): `INP_FORMER_SMOKE_NPZ_SCHEMA_ALL_PASS` (`peak VRAM 7.86 GB`).
+  - `3299886` (`inp_5f_inf`, `gpua800`, `COMPLETED 0:0`, `03:45:56`): All 5 folds trained + 527 patients inferred (`4.13 s/pat`).
+
+### 8.2 Method H: GLASS (ECCV 2024)
+- **Author / Owner**: Hongyao Yang
+- **Pinned Upstream Commit**: `f788d567db552820d744ca2d93e989265aad8c45` ([cqylunlun/GLASS](https://github.com/cqylunlun/GLASS))
+- **Key Adaptation Notes**: Frozen `WideResNet-50` (`layer2`, `layer3`, `288×288`), `pre_proj=1`, `dsc_layers=2`, `dsc_hidden=1024`, GAS (`mining=20`, `noise=0.015`, `radius=0.75`) + brain-masked Perlin LAS, `3,000 steps/fold × bs=8`, `paper_native` track.
+- **Execution Ledger**:
+  - `3299904` (`glass_smoke`, `gpudebug`, `COMPLETED 0:0`, `00:00:32`): `GLASS_SMOKE_NPZ_SCHEMA_ALL_PASS` (`peak VRAM 2.22 GB`).
+  - `3299912` (`glass_5f_inf`, `gpua800`, `COMPLETED 0:0`, `02:28:04`): All 5 folds trained + 527 patients inferred (`2.98 s/pat`).
+
+### 8.3 Final Verified 7-Way Central Paired Evaluation (Job `3299913`, `cpudebug`, `00:30:22`, ALL 7 SHA256 PASS)
+
+| Rank (Native) | Method | Native Macro AUPRC ↑ | Native Pooled AUPRC ↑ | Native Macro AUROC ↑ | Native Pooled AUROC ↑ | Residual Macro AUPRC ↑ | IXI MAE ↓ | Infer (s/pat) ↓ |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| **1** | **G: INP-Former** (CVPR 2025, seed 3141) | **0.6954** | **0.7049** | **0.9483** | **0.9526** | *N/A* | *N/A* | 4.13 |
+| **2** | **E: DiffusionAD** (TPAMI, seed 3141) | 0.6823 | 0.5849 | 0.9061 | 0.9009 | 0.2351 | 0.06343 | **2.09** |
+| **3** | **F: Dinomaly** (CVPR 2025, seed 3141) | 0.6209 | 0.5731 | 0.9398 | 0.9387 | *N/A* | *N/A* | 4.39 |
+| **4** | **A: SparK-cDDPM** (SURF Baseline, seed 2026) | 0.5947 | 0.4711 | 0.8673 | 0.8567 | **0.5947** | **0.01763** | 5.41 |
+| **5** | **H: GLASS** (ECCV 2024, seed 3141) | 0.5894 | 0.4080 | 0.8976 | 0.8887 | *N/A* | *N/A* | 2.98 |
+| **6** | **B: Contrastive-cDDPM** (arXiv:2406, seed 3141) | 0.5681 | 0.4821 | 0.8589 | 0.8516 | 0.5681 | 0.02080 | 2.17 |
+| **7** | **D: GLAD** (ECCV 2024, seed 3141) | 0.3252 | 0.3199 | 0.8184 | 0.8291 | 0.0867 | 0.07093 | 71.65 |
+
+- **Generated Figures & Script (v3, 7-Way)**: `results_7way/plot_paper_figures_7way.py` → `figures/fig1_7way_pooled_pr_roc.{png,pdf}`, `fig2_7way_patient_benchmark.{png,pdf}`, `fig3_paired_bootstrap_vs_spark.{png,pdf}`, `fig4_qualitative_mri_7way.{png,pdf}`.
