@@ -27,7 +27,7 @@ Every model in this benchmark follows the exact same **5-stage, leakage-free pip
 
 ## 2. Current 7-Way Benchmark Leaderboard
 
-All results below were generated centrally by `evaluate_benchmark_predictions.py` (Slurm Job `3299913`, SHA256-verified across all 7 submissions, full tables in [`results_7way/`](results_7way/)).
+All results below were generated centrally by `evaluate_benchmark_predictions.py` (Slurm Job `3299913`, SHA256-verified across all 7 submissions, full tables in [`results/`](results/)).
 
 | Rank (Native) | Method | Paradigm | Native Macro AUPRC ↑ | Native Pooled AUPRC ↑ | Native Macro AUROC ↑ | Native Pooled AUROC ↑ | Residual Macro AUPRC ↑ | IXI Healthy MAE ↓ | Infer (s/pat) ↓ |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -62,8 +62,7 @@ Benchmarking_Brain_Anomaly_Detection/
 ├── rules/                                     # MANDATORY collaboration & submission rules
 │   ├── COLLABORATION_AND_SUBMISSION_RULES.md  # Read before any edit, upload, or commit
 │   └── README_UPDATE_TEMPLATE.md              # Standard template for adding a new method
-├── results_5way/                              # Verified 5-way central evaluator CSVs & manifest
-├── results_7way/                              # Verified 7-way central evaluator CSVs & manifest (latest)
+├── results/                                   # Latest verified central evaluator CSVs & manifest (updated in place)
 ├── docs/
 │   └── Experiment_Log_and_Protocol.md         # Complete Slurm job ledger & protocol record
 └── methods/                                   # Lightweight adaptation code & Slurm pipelines (no weights/data)
@@ -132,7 +131,7 @@ python <PATH_TO>/evaluate_benchmark_predictions.py \
 
 ### Step 5 — Push Your New Method & Results Back to GitHub
 1. Put your runner & Slurm scripts in `methods/<your_method_slug>/`.
-2. Put the central evaluator's 4 summary files in `results_<N>way/`.
+2. Update the central evaluator's 4 summary files in place inside `results/` (do not create new `results_<N>way/` folders; Git history preserves earlier snapshots).
 3. Update the Leaderboard (Section 2), Provenance Table (Section 5), and `docs/Experiment_Log_and_Protocol.md` using [`rules/README_UPDATE_TEMPLATE.md`](rules/README_UPDATE_TEMPLATE.md).
 4. Run the Pre-Push Checklist in [`rules/COLLABORATION_AND_SUBMISSION_RULES.md`](rules/COLLABORATION_AND_SUBMISSION_RULES.md), then commit & push with `[method]`, `[results]`, or `[docs]` prefix.
 

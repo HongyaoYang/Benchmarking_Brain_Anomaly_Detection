@@ -7,7 +7,7 @@
 ## 1. Mandatory Pre-Edit Workflow
 
 1. **Sync First**: Always run `git pull --rebase origin main` before making any edits so you never overwrite your co-author's updates.
-2. **Never Force-Push `main`**: Direct pushes to `main` are allowed for small, clean additions (`methods/`, `results_*`, `docs/`); for large restructures or README table overhauls, prefer a feature branch (`feat/<method-or-topic>`) and Pull Request.
+2. **Never Force-Push `main`**: Direct pushes to `main` are allowed for small, clean additions (`methods/`, `results/`, `docs/`); for large restructures or README table overhauls, prefer a feature branch (`feat/<method-or-topic>`) and Pull Request.
 3. **Verify Ownership**: Do not delete, rename, or overwrite your co-author's existing method folders, scripts, or verified benchmark rows without explicit agreement.
 
 ---
@@ -19,7 +19,7 @@ Place every new file strictly in its designated folder:
 | Folder | What Belongs Here | What Is Strictly Forbidden |
 |---|---|---|
 | `methods/<method_slug>/` | Lightweight adaptation scripts (`*_runner.py`), Slurm `.sbatch`/`.sh` pipelines, small patches, minimal method-specific `README.md` | Model checkpoints (`*.pt`, `*.pth`, `*.ckpt`, `*.safetensors`, `*.bin`), pretrained weights, raw MRI `.npz`/`.nii` files, Slurm `.out`/`.err` logs |
-| `results_<N>way/` | Central evaluator summary outputs ONLY (`method_summary_matrix.csv`, `performance_matrix.csv`, `paired_primary_comparisons.csv`, `analysis_manifest.json`) | Unverified ad-hoc local metric scripts, raw per-patient `.npz` volumes |
+| `results/` | Latest central evaluator summary outputs ONLY (`method_summary_matrix.csv`, `performance_matrix.csv`, `paired_primary_comparisons.csv`, `analysis_manifest.json`) — **always update in place**; do not create new `results_<N>way/` folders | Unverified ad-hoc local metric scripts, raw per-patient `.npz` volumes, duplicate versioned result folders |
 | `docs/` | Experiment logs (`Experiment_Log_and_Protocol.md`), protocol notes, audit reports | Credentials, private API keys, SSH configs, raw chat dumps |
 | `rules/` | Shared repo governance rules & templates | Anything unrelated to repo standards |
 
@@ -76,6 +76,6 @@ git commit -m "[results] Sync 6-way central paired evaluation tables (Job 330123
 
 - [ ] Ran `git pull --rebase origin main` cleanly with no unresolved conflicts
 - [ ] Ran `git status` and confirmed **no** `.pt`/`.pth`/`.ckpt`/`.npz`/`.nii`/log files or secrets are staged
-- [ ] Verified every number added to `README.md` matches the committed `results_<N>way/method_summary_matrix.csv`
+- [ ] Verified every number added to `README.md` matches the committed `results/method_summary_matrix.csv`
 - [ ] Kept `Co-Authors: Hongyao Yang & Qinghan Yang` and existing co-author rows intact
 - [ ] Logged Slurm Job IDs, upstream commit SHA, and seed in `docs/Experiment_Log_and_Protocol.md`
