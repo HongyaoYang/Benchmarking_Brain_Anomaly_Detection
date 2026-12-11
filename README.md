@@ -25,28 +25,30 @@ Every model in this benchmark follows the exact same **5-stage, leakage-free pip
 
 ---
 
-## 2. Current 7-Way Benchmark Leaderboard
+## 2. Current 9-Way Benchmark Leaderboard
 
-All results below were generated centrally by `evaluate_benchmark_predictions.py` (Slurm Job `3299913`, SHA256-verified across all 7 submissions, full tables in [`results/`](results/)).
+All results below were generated centrally by `evaluate_benchmark_predictions.py` (Slurm Job `3323780`, SHA256-verified across all 9 submissions, full tables in [`results/`](results/)).
 
 | Rank (Native) | Method | Paradigm | Native Macro AUPRC ↑ | Native Pooled AUPRC ↑ | Native Macro AUROC ↑ | Native Pooled AUROC ↑ | Residual Macro AUPRC ↑ | IXI Healthy MAE ↓ | Infer (s/pat) ↓ |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|
 | **1** | **G: INP-Former** (CVPR 2025, seed 3141) | DINOv2 + Single-Image Intrinsic Normal Prototypes (zero synthetic anomalies) | **0.6954** | **0.7049** | **0.9483** | **0.9526** | *N/A* | *N/A* | 4.13 |
-| **2** | **E: DiffusionAD** (TPAMI, seed 3141) | Pixel-space 1-step DDPM + SegSubNet | 0.6823 | 0.5849 | 0.9061 | 0.9009 | 0.2351 | 0.06343 | **2.09** |
+| **2** | **E: DiffusionAD** (TPAMI, seed 3141) | Pixel-space 1-step DDPM + SegSubNet | 0.6823 | 0.5849 | 0.9061 | 0.9009 | 0.2351 | 0.06343 | 2.09 |
 | **3** | **F: Dinomaly** (CVPR 2025, seed 3141) | DINOv2 global feature reconstruction (zero synthetic anomalies) | 0.6209 | 0.5731 | 0.9398 | 0.9387 | *N/A* | *N/A* | 4.39 |
 | **4** | **A: SparK-cDDPM** (SURF Baseline, seed 2026) | Domain-native pixel-space Simplex cDDPM | 0.5947 | 0.4711 | 0.8673 | 0.8567 | **0.5947** | **0.01763** | 5.41 |
 | **5** | **H: GLASS** (ECCV 2024, seed 3141) | CNN (WideResNet-50) + Gradient Ascent GAS/LAS Discriminator | 0.5894 | 0.4080 | 0.8976 | 0.8887 | *N/A* | *N/A* | 2.98 |
 | **6** | **B: Contrastive-cDDPM** (arXiv:2406, seed 3141) | Domain-native contrastive Simplex cDDPM | 0.5681 | 0.4821 | 0.8589 | 0.8516 | 0.5681 | 0.02080 | 2.17 |
-| **7** | **D: GLAD** (ECCV 2024, seed 3141) | Frozen SD-1.4 latent diffusion + DINO SFF | 0.3252 | 0.3199 | 0.8184 | 0.8291 | 0.0867 | 0.07093 | 71.65 |
+| **7** | **I: RD++** (CVPR 2023, seed 3141) | CNN (WideResNet-50) Reverse Distillation + Simplex Projection | 0.4182 | 0.4292 | 0.8833 | 0.8917 | *N/A* | *N/A* | **1.03** |
+| **8** | **D: GLAD** (ECCV 2024, seed 3141) | Frozen SD-1.4 latent diffusion + DINO SFF | 0.3252 | 0.3199 | 0.8184 | 0.8291 | 0.0867 | 0.07093 | 71.65 |
+| **9** | **J: THOR** (MICCAI 2024, seed 3141) | Unconditional medical DDPM + LPIPS implicit harmonization | 0.2904 | 0.2745 | 0.7768 | 0.7755 | 0.1622 | 0.04548 | 17.43 |
 | *Ref* | *MAEDiff-FP32Context* (seed 2027) | Domain-native MAE-cDDPM | 0.5530 | 0.4879 | 0.8487 | 0.8415 | 0.5530 | 0.02075 | 108.68 |
 
-![7-Way Brain MRI UAD Benchmark Performance](assets/leaderboard_dumbbell_7way.svg)
+![9-Way Brain MRI UAD Benchmark Performance](assets/leaderboard_dumbbell_9way.svg)
 
 **Key Takeaways:**
 - **Overall Champion (Anti-Domain-Shift)**: **INP-Former** (`0.6954` Macro AUPRC, `0.7049` Pooled AUPRC, `0.9483` Macro AUROC, `0.9526` Pooled AUROC) outperforms Dinomaly by `+0.0745` Macro / `+0.1318` Pooled AUPRC under the exact same DINOv2 backbone and zero synthetic anomalies, proving single-image normal prototypes mitigate cross-center IXI→BraTS2020 domain shift.
 - **Fastest High-Accuracy Diffusion**: **DiffusionAD** (`0.6823` Macro AUPRC, `2.09 s/pat`) dominates the speed–accuracy Pareto frontier by operating natively in `96×96` pixel space without frozen VAE distortion.
-- **Strong CNN Discriminator**: **GLASS** (`0.5894` Macro AUPRC, `0.8976` AUROC, `2.98 s/pat`) surpasses domain-native cDDPMs in AUROC with a lightweight WideResNet-50 backbone.
-- **Best Healthy MRI Reconstruction**: **SparK-cDDPM** (`0.01763` IXI MAE / `32.34 dB` PSNR) remains #1 on pure pixel-residual localization (`0.5947`).
+- **CNN vs. Foundation ViT Reverse Distillation Gap**: **RD++** (WideResNet-50 reverse distillation) is the fastest method overall (`1.03 s/pat`, `0.8833` AUROC) yet trails DINOv2 reverse distillation (**Dinomaly**, `0.6209`) by `-0.2027` Macro AUPRC and **GLASS** (`0.5894`, same WideResNet-50 + synthetic anomalies) by `-0.1712`, showing ImageNet CNN features degrade far more under cross-scanner MRI shift.
+- **Spatial Conditioning Anchors Cross-Scanner Diffusion**: **SparK-cDDPM** (`0.01763` IXI MAE / `32.34 dB` PSNR, `0.5947` Macro AUPRC) outperforms unconditional implicit-guided **THOR** (`0.04548` MAE / `22.97 dB`, `0.2904` Native / `0.1622` Residual AUPRC) by `+0.3043` Macro AUPRC at `3.2×` faster speed, confirming that masked spatial conditioning prevents healthy anatomy drift across scanners.
 
 ---
 
@@ -58,7 +60,7 @@ Benchmarking_Brain_Anomaly_Detection/
 ├── AGENTS.md                                  # Auto-loaded rules pointer for AI coding agents
 ├── assets/
 │   ├── workflow_pipeline.svg                  # Visual overview of the 5-stage benchmark pipeline
-│   └── leaderboard_dumbbell_7way.svg          # 7-way Macro/Pooled AUPRC & AUROC dumbbell chart
+│   └── leaderboard_dumbbell_9way.svg          # 9-way Macro/Pooled AUPRC & AUROC dumbbell chart
 ├── rules/                                     # MANDATORY collaboration & submission rules
 │   ├── COLLABORATION_AND_SUBMISSION_RULES.md  # Read before any edit, upload, or commit
 │   └── README_UPDATE_TEMPLATE.md              # Standard template for adding a new method
@@ -71,7 +73,9 @@ Benchmarking_Brain_Anomaly_Detection/
     ├── diffusionad/                           # Method E: DiffusionAD 96×96 pixel-space runner & Slurm scripts
     ├── dinomaly_cvpr2025/                     # Method F: Dinomaly DINOv2 runner, Slurm & 5-way CPU eval script
     ├── inp_former_cvpr2025/                   # Method G: INP-Former DINOv2 prototype runner & Slurm scripts
-    └── glass_eccv2024/                        # Method H: GLASS WideResNet-50 runner, Slurm & 7-way CPU eval script
+    ├── glass_eccv2024/                        # Method H: GLASS WideResNet-50 runner, Slurm & 7-way CPU eval script
+    ├── rdpp_cvpr2023/                         # Method I: RD++ WideResNet-50 reverse distillation runner & Slurm script
+    └── thor_miccai2024/                       # Method J: THOR implicit-guided DDPM runner, Slurm & 9-way CPU eval script
 ```
 
 ---
@@ -91,10 +95,11 @@ Large files stay on your local machine or HPC storage and are excluded by `.giti
 1. **MRI Data**: Point to your `benchmark_data/{ixi,brats2020}` directory + fold manifest `ixi-npz-audit-and-folds.json`.
 2. **Upstream Repo**: Clone the method's official repo and checkout the exact pinned commit in Section 5.
 3. **Python & Compute Settings**: Point `PY=...` to your conda/venv Python. If using Slurm, update `#SBATCH --partition`, `--account`, `--qos`, and `--gres` to match your own cluster (or run the underlying `python` commands directly on any CUDA workstation).
-4. **Pretrained Weights** *(only needed for D, F, G, H)*:
+4. **Pretrained Weights** *(only needed for D, F, G, H, I, J)*:
    - **DiffusionAD (E)**: None required (trains from scratch).
    - **Dinomaly (F) & INP-Former (G)**: `dinov2_vitb14_reg4_pretrain.pth` (330 MB).
-   - **GLASS (H)**: `wide_resnet50_2-95faca4d.pth` (132 MB, torchvision standard).
+   - **GLASS (H) & RD++ (I)**: `wide_resnet50_2-95faca4d.pth` (132 MB, torchvision standard).
+   - **THOR (J)**: `squeezenet1_1-b8a52dc0.pth` (4.7 MB, torchvision standard for LPIPS perceptual guidance).
    - **GLAD (D)**: `CompVis/stable-diffusion-v1-4` (`fp16`) + `dino_vitbase8_pretrain.pth`.
 
 ### Step 3 — Run Smoke Test First, Then Formal 5-Fold Training
@@ -108,6 +113,8 @@ Always run a quick smoke test (10 steps + 4 patients) before launching a full 5-
 | **F: Dinomaly** | `python methods/dinomaly_cvpr2025/dinomaly_mri_runner.py --mode smoke --fold 1 --output-dir ./smoke` | `sbatch methods/dinomaly_cvpr2025/train_infer_eval_5fold.sbatch` |
 | **G: INP-Former** | `python methods/inp_former_cvpr2025/inp_former_mri_runner.py --mode smoke --fold 1 --output-dir ./smoke` | `sbatch methods/inp_former_cvpr2025/train_infer_5fold.sbatch` |
 | **H: GLASS** | `python methods/glass_eccv2024/glass_mri_runner.py --mode smoke --fold 1 --output-dir ./smoke` | `sbatch methods/glass_eccv2024/train_infer_5fold.sbatch` |
+| **I: RD++** | `python methods/rdpp_cvpr2023/rdpp_mri_runner.py --run_dir ./smoke --folds 1 --max_steps 10 --val_every 5 --smoke` | `sbatch methods/rdpp_cvpr2023/train_infer_5fold.sbatch` |
+| **J: THOR** | `python methods/thor_miccai2024/thor_mri_runner.py --run_dir ./smoke --folds 1 --max_steps 10 --val_every 5 --smoke` | `sbatch methods/thor_miccai2024/train_infer_5fold.sbatch` |
 
 ### Step 4 — Package Handoff & Run Central Paired Evaluation
 Every method must produce a SHA256-verified handoff folder containing:
@@ -117,7 +124,7 @@ Every method must produce a SHA256-verified handoff folder containing:
 - `03_inference_evidence/inference_manifest.json` and `03_inference_evidence/inference_timing.csv` *(exact singular filename)*
 - `integrity/SHA256SUMS`
 
-Then run the central evaluator (CPU-only, no GPU needed; reference Slurm script in [`methods/dinomaly_cvpr2025/eval_5way_cpu.sbatch`](methods/dinomaly_cvpr2025/eval_5way_cpu.sbatch) — adjust `--cpus-per-task` and partition to your cluster):
+Then run the central evaluator (CPU-only, no GPU needed; reference Slurm script in [`methods/thor_miccai2024/eval_9way_cpu.sbatch`](methods/thor_miccai2024/eval_9way_cpu.sbatch) — adjust `--cpus-per-task` and partition to your cluster):
 ```bash
 python <PATH_TO>/evaluate_benchmark_predictions.py \
   --benchmark-root <PATH_TO>/benchmark_data \
@@ -148,3 +155,5 @@ python <PATH_TO>/evaluate_benchmark_predictions.py \
 | **F: Dinomaly** | Guo et al., CVPR 2025 ([arXiv:2405.14325](https://arxiv.org/abs/2405.14325)) | `guojiajeremy/Dinomaly` @ `1f252be0` |
 | **G: INP-Former** | Luo et al., CVPR 2025 ([arXiv:2503.02424](https://arxiv.org/abs/2503.02424)) | `luow23/INP-Former` @ `650eb512` |
 | **H: GLASS** | Chen et al., ECCV 2024 ([arXiv:2407.09359](https://arxiv.org/abs/2407.09359)) | `cqylunlun/GLASS` @ `f788d567` |
+| **I: RD++** | Tien et al., CVPR 2023 ([arXiv:2303.14535](https://arxiv.org/abs/2303.14535)) | `tientrandinh/Revisiting-Reverse-Distillation` @ `7f2ceb7c` |
+| **J: THOR** | Bercea et al., MICCAI 2024 ([arXiv:2403.08464](https://arxiv.org/abs/2403.08464)) | `ci-ber/THOR_DDPM` @ `bf807c00` |

@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-12-06T13:56:38.661441+00:00",
+  "created_at_utc": "2026-12-11T04:38:48.779581+00:00",
   "benchmark_root": "/gpfs/work/bio/hongyaoyang23/SURF/data/benchmark_data",
   "submissions": [
     "/gpfs/work/bio/hongyaoyang23/SURF/output/handoff_cDDPM_Spark_5FoldEnsemble_seed_2026",
@@ -8,9 +8,11 @@
     "/gpfs/work/bio/hongyaoyang23/SURF/cddpm-repro/diffusionad/runs/formal_diffusionad_v1/handoff_DiffusionAD_PixelSpace_5FoldEnsemble_seed_3141",
     "/gpfs/work/bio/hongyaoyang23/SURF/cddpm-repro/dinomaly/runs/formal_dinomaly_v1/handoff_Dinomaly_CVPR2025_5FoldEnsemble_seed_3141",
     "/gpfs/work/bio/hongyaoyang23/SURF/cddpm-repro/inp_former/runs/formal_inp_former_v1/handoff_INP_Former_CVPR2025_5FoldEnsemble_seed_3141",
-    "/gpfs/work/bio/hongyaoyang23/SURF/cddpm-repro/glass/runs/formal_glass_v1/handoff_GLASS_ECCV2024_5FoldEnsemble_seed_3141"
+    "/gpfs/work/bio/hongyaoyang23/SURF/cddpm-repro/glass/runs/formal_glass_v1/handoff_GLASS_ECCV2024_5FoldEnsemble_seed_3141",
+    "/gpfs/work/bio/hongyaoyang23/SURF/cddpm-repro/rdpp/runs/formal_rdpp_v1/handoff_RDpp_CVPR2023_5FoldEnsemble_seed_3141",
+    "/gpfs/work/bio/hongyaoyang23/SURF/cddpm-repro/thor/runs/formal_thor_v1/handoff_THOR_MICCAI2024_5FoldEnsemble_seed_3141"
   ],
-  "submission_count": 7,
+  "submission_count": 9,
   "expected_counts": {
     "ixi_test": 158,
     "brats2020_test": 369

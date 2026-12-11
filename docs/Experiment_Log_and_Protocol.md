@@ -171,3 +171,18 @@
 | **7** | **D: GLAD** (ECCV 2024, seed 3141) | 0.3252 | 0.3199 | 0.8184 | 0.8291 | 0.0867 | 0.07093 | 71.65 |
 
 - **Generated Figures & Script (v3, 7-Way)**: `results_7way/plot_paper_figures_7way.py` → `figures/fig1_7way_pooled_pr_roc.{png,pdf}`, `fig2_7way_patient_benchmark.{png,pdf}`, `fig3_paired_bootstrap_vs_spark.{png,pdf}`, `fig4_qualitative_mri_7way.{png,pdf}`.
+
+
+---
+
+## 9-Way Expansion: Method I (RD++, CVPR 2023) & Method J (THOR, MICCAI 2024) — 2026-12-07 to 2026-12-11
+
+- **Method I — RD++ (CVPR 2023)**: `tientrandinh/Revisiting-Reverse-Distillation` @ `7f2ceb7c87e602617b8600e1a498f7ef7f5247d6`
+  - Smoke (`gpudebug`): Slurm `3306061` (`RDPP_SMOKE_NPZ_SCHEMA_ALL_PASS`).
+  - Formal 5-fold (`gpua800`, `1a800`): Slurm `3306099` (`COMPLETED 0:0`, `04:58:01`, `5,000 steps/fold × bs=16 × accum=2`, `wide_resnet50_2`, `256×256`, `paper_native` track).
+  - Verified 9-Way Results (`3323780`): Native Macro AUPRC **`0.4182`** `[0.3964, 0.4401]`, Pooled AUPRC **`0.4292`**, Macro AUROC **`0.8833`**, Pooled AUROC **`0.8917`**, **`1.03 s/pat`** (fastest across all 9 methods).
+- **Method J — THOR (MICCAI 2024)**: `ci-ber/THOR_DDPM` @ `bf807c000ae41ee3a91cdb45d2b0264f5b2e213f`
+  - Smoke (`gpudebug`): Slurm `3306067` (350-step DDPM) & `3306076` (100-step DDIM, `t_harmonization=[300, 150, 50]`, `THOR_SMOKE_NPZ_SCHEMA_ALL_PASS`).
+  - Formal 5-fold (`gpua800`, `1a800`): Slurm `3306100` (`COMPLETED 0:0`, `05:43:16`, `15,000 steps/fold × bs=32`, native `96×96`, dual-track output: `reconstruction` + THOR harmonic-mean LPIPS-residual `anomaly_map`).
+  - Verified 9-Way Results (`3323780`): Native Macro AUPRC **`0.2904`** `[0.2726, 0.3086]`, Pooled AUPRC **`0.2745`**, Macro AUROC **`0.7768`**, Residual Macro AUPRC **`0.1622`**, IXI Healthy MAE **`0.04548`** (`22.97 dB`), `17.43 s/pat`.
+- **9-Way Central Paired Evaluation (`cpudebug`, `4 CPU`, `24G`)**: Slurm `3323780` (`COMPLETED 0:0`, `00:36:59`, all 9 handoffs SHA256-verified; summary tables updated in place in `results/`).
