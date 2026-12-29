@@ -23,6 +23,16 @@ Every model in this benchmark follows the exact same **5-stage, leakage-free pip
   - **Native Track (`paper_native`)**: Each method's own anomaly map (`anomaly_map`).
   - **Residual Track (`harmonized_residual`)**: Pure pixel reconstruction residual `|x − x̂|` inside the brain mask (only applicable to pixel-reconstructing models).
 
+
+### Data sources and unified preprocessing
+
+- **IXI T2 (healthy reference scans):** [IXI — Information eXtraction from Images](https://brain-development.org/ixi-dataset/), an EPSRC-funded project (GR/S21533/02), with T2 downloads hosted by Imperial College London. Scans were acquired at Hammersmith Hospital, Guy’s Hospital and the Institute of Psychiatry in London. The source dataset is distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- **BraTS 2020 T2 (glioma scans and tumour annotations):** [MICCAI BraTS 2020 — official data page](https://www.med.upenn.edu/cbica/brats2020/data.html), hosted by the Center for Biomedical Image Computing and Analytics (CBICA) at the University of Pennsylvania. The scans and annotations come from multiple contributing institutions.
+
+**BraTS citations:** [Menze et al., 2015](https://doi.org/10.1109/TMI.2014.2377694); [Bakas et al., 2017](https://doi.org/10.1038/sdata.2017.117); [Bakas et al., 2018](https://arxiv.org/abs/1811.02629). The official data page also lists the [TCGA-GBM](https://doi.org/10.7937/K9/TCIA.2017.KLXWJJ1Q) and [TCGA-LGG](https://doi.org/10.7937/K9/TCIA.2017.GJQ7R0EF) data citations. We thank the dataset teams and contributing acquisition sites.
+
+**Our benchmark preprocessing:** We standardised the IXI and BraTS 2020 T2 inputs into a common per-subject volume and slice representation (`(50, 96, 96)`, `z=15..64`, as above). The benchmark uses brain masks for harmonised residual scoring and BraTS tumour annotations as evaluation references. This standardisation is separate from the co-registration, resampling and skull stripping already applied by the BraTS release. Shared preprocessed inputs and frozen patient-level splits are used for comparison; methods may still apply model-specific input transforms. The BraTS cohort is a test set **for this benchmark**, not the official BraTS challenge test split. See the [experiment log and protocol](docs/Experiment_Log_and_Protocol.md) for cohort and quality-control details. Obtain the original datasets from their providers; this repository does not redistribute the input volumes.
+
 ---
 
 ## 2. Current 9-Way Benchmark Leaderboard
