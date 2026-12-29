@@ -3,7 +3,7 @@
 **Co-Authors:** Hongyao Yang & Qinghan Yang  
 **Task:** Unsupervised Anomaly Detection (UAD) in Brain MRI (`IXI T2 → BraTS2020 T2`)
 
-![Study: Benchmark](https://img.shields.io/badge/Study-Benchmark-254463?style=flat-square) ![Methods: 9](https://img.shields.io/badge/Methods-9-08776F?style=flat-square) ![Protocol: 5 folds](https://img.shields.io/badge/Protocol-5%20folds-525968?style=flat-square)
+[![Study: Benchmark](https://img.shields.io/badge/Study-Benchmark-254463?style=flat-square)](#2-current-9-way-benchmark-leaderboard) [![Methods: 9](https://img.shields.io/badge/Methods-9-08776F?style=flat-square)](methods/) [![Protocol: 5 folds](https://img.shields.io/badge/Protocol-5%20folds-525968?style=flat-square)](docs/Experiment_Log_and_Protocol.md)
 
 How well do models trained on healthy IXI scans localise tumours in BraTS 2020? We compare nine methods using the same patient splits and evaluation masks. **INP-Former** ranks first on patient-macro AUPRC (0.6954) using each method’s own anomaly map. [SparK-cDDPM](https://github.com/HongyaoYang/SparK-cDDPM) leads the smaller set of methods scored by reconstruction residuals.
 
