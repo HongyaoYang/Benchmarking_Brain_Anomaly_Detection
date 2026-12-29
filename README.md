@@ -3,6 +3,12 @@
 **Co-Authors:** Hongyao Yang & Qinghan Yang  
 **Task:** Unsupervised Anomaly Detection (UAD) in Brain MRI (`IXI T2 → BraTS2020 T2`)
 
+![Study: Benchmark](https://img.shields.io/badge/Study-Benchmark-254463?style=flat-square) ![Methods: 9](https://img.shields.io/badge/Methods-9-08776F?style=flat-square) ![Protocol: 5 folds](https://img.shields.io/badge/Protocol-5%20folds-525968?style=flat-square)
+
+How well do models trained on healthy IXI scans localise tumours in BraTS 2020? We compare nine methods using the same patient splits and evaluation masks. **INP-Former** ranks first on patient-macro AUPRC (0.6954) using each method’s own anomaly map. [SparK-cDDPM](https://github.com/HongyaoYang/SparK-cDDPM) leads the smaller set of methods scored by reconstruction residuals.
+
+[Leaderboard](#2-current-9-way-benchmark-leaderboard) · [Data](#data-sources-and-unified-preprocessing) · [Results](results/) · [Protocol](docs/Experiment_Log_and_Protocol.md)
+
 > [!IMPORTANT]
 > **Read Before Editing or Uploading (Humans & AI Agents):**  
 > Before modifying any file, uploading new model code, or updating this README, you **MUST** read [`rules/COLLABORATION_AND_SUBMISSION_RULES.md`](rules/COLLABORATION_AND_SUBMISSION_RULES.md) and follow [`rules/README_UPDATE_TEMPLATE.md`](rules/README_UPDATE_TEMPLATE.md).
@@ -11,7 +17,7 @@
 
 ## 1. End-to-End Workflow (At a Glance)
 
-Every model in this benchmark follows the exact same **5-stage, leakage-free pipeline**:
+The five stages below separate model development from held-out evaluation.
 
 ![End-to-End Leakage-Free Benchmark Pipeline](assets/workflow_pipeline.svg)
 
@@ -54,11 +60,12 @@ All results below were generated centrally by `evaluate_benchmark_predictions.py
 
 ![9-Way Brain MRI UAD Benchmark Performance](assets/leaderboard_dumbbell_9way.svg)
 
-**Key Takeaways:**
-- **Overall Champion (Anti-Domain-Shift)**: **INP-Former** (`0.6954` Macro AUPRC, `0.7049` Pooled AUPRC, `0.9483` Macro AUROC, `0.9526` Pooled AUROC) outperforms Dinomaly by `+0.0745` Macro / `+0.1318` Pooled AUPRC under the exact same DINOv2 backbone and zero synthetic anomalies, proving single-image normal prototypes mitigate cross-center IXI→BraTS2020 domain shift.
-- **Fastest High-Accuracy Diffusion**: **DiffusionAD** (`0.6823` Macro AUPRC, `2.09 s/pat`) dominates the speed–accuracy Pareto frontier by operating natively in `96×96` pixel space without frozen VAE distortion.
-- **CNN vs. Foundation ViT Reverse Distillation Gap**: **RD++** (WideResNet-50 reverse distillation) is the fastest method overall (`1.03 s/pat`, `0.8833` AUROC) yet trails DINOv2 reverse distillation (**Dinomaly**, `0.6209`) by `-0.2027` Macro AUPRC and **GLASS** (`0.5894`, same WideResNet-50 + synthetic anomalies) by `-0.1712`, showing ImageNet CNN features degrade far more under cross-scanner MRI shift.
-- **Spatial Conditioning Anchors Cross-Scanner Diffusion**: **SparK-cDDPM** (`0.01763` IXI MAE / `32.34 dB` PSNR, `0.5947` Macro AUPRC) outperforms unconditional implicit-guided **THOR** (`0.04548` MAE / `22.97 dB`, `0.2904` Native / `0.1622` Residual AUPRC) by `+0.3043` Macro AUPRC at `3.2×` faster speed, confirming that masked spatial conditioning prevents healthy anatomy drift across scanners.
+**Reading the comparison**
+
+- **Detection:** INP-Former leads on native macro AUPRC, followed by DiffusionAD. Macro scores weight patients equally; pooled scores combine pixels across patients.
+- **Reconstruction:** SparK-cDDPM has the lowest reported healthy IXI MAE among methods with comparable reconstructions. A missing residual score means that track does not apply, not that the method scored zero.
+- **Runtime:** RD++ has the shortest recorded inference time. Hardware and implementation affect timing, so these are run-specific measurements.
+- **Limits:** The rows differ in architecture, training and scoring. These comparisons alone cannot isolate the effect of a backbone or conditioning mechanism on scanner shift.
 
 ---
 
